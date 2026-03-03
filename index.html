@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>INFINITE HACKER STREAM</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    overflow: hidden;
+}
+
+#terminal {
+    padding: 10px;
+    height: 100vh;
+    overflow-y: auto;
+    white-space: pre;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+const words = [
+"ACCESS","GRANTED","DENIED","OVERRIDE","PROTOCOL","ENCRYPT",
+"DECRYPT","MAINFRAME","SERVER","NODE","FIREWALL","BYPASS",
+"INJECT","PAYLOAD","ROOT","ADMIN","TRACE","MASK",
+"SSH","TCP","UDP","PORT","DATABASE","KERNEL",
+"AI","BLOCKCHAIN","SATELLITE","QUANTUM","NEURAL",
+"ALGORITHM","HASH","BRUTEFORCE","EXPLOIT","BACKDOOR",
+"SYS32","BOOTLOADER","RAM","CACHE","HEX","BINARY"
+];
+
+function randomLine() {
+    let line = "> ";
+    let count = Math.floor(Math.random() * 10) + 5;
+    for (let i = 0; i < count; i++) {
+        line += words[Math.floor(Math.random() * words.length)] + " ";
+    }
+    line += Math.random().toString(16).substring(2, 10);
+    return line;
+}
+
+function flood() {
+    for (let i = 0; i < 5; i++) {  // tambah banyak tiap loop
+        terminal.innerHTML += randomLine() + "\n";
+    }
+    terminal.scrollTop = terminal.scrollHeight; // auto scroll ke bawah
+}
+
+setInterval(flood, 10); // 10ms = sangat cepat & nonstop
+</script>
+
+</body>
+</html>
